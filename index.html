@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة ديالي</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}
+h1{margin-top:20px}
+#score{font-size:30px;color:yellow}
+#box{width:300px;height:400px;background:#222;margin:20px auto;position:relative;border-radius:15px;overflow:hidden}
+#ball{width:60px;height:60px;background:red;border-radius:50%;position:absolute;top:50px;left:120px}
+button{padding:15px 30px;font-size:20px;border:0;border-radius:10px;background:#00c853;color:#fff}
+</style>
+</head>
+<body>
+<h1>🎮 لعبة ديالي</h1>
+<div>النقاط: <span id="score">0</span></div>
+<div id="box"><div id="ball"></div></div>
+<button onclick="start()">بدا اللعب</button>
+<script>
+let s=0,playing=false;
+let ball=document.getElementById("ball");
+let score=document.getElementById("score");
+ball.onclick=function(){if(!playing)return;s++;score.textContent=s;move();};
+function move(){ball.style.top=Math.random()*330+"px";ball.style.left=Math.random()*240+"px";}
+function start(){s=0;score.textContent=0;playing=true;move();}
+</script>
+</body>
+</html>
